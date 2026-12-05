@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { getStore } from "@/lib/data";
 import { validateContact } from "@/lib/engine";
 import { formatLongDate, hourLabel, slotLabel } from "@/lib/dates";
-import { waLink } from "@/lib/whatsapp";
+import { normalizePhone, waLink } from "@/lib/whatsapp";
 import { STATUS_LABEL, WEEKDAY_LABEL, type AgendaEntry, type ComplexSettings, type PaymentStatus } from "@/lib/types";
 import { weekdayOf } from "@/lib/dates";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -206,7 +206,7 @@ export function NewBookingDialog({ cell, onClose, onCreated }: { cell: CellRef |
     if (err) return setError(err);
     setBusy(true);
     setError(null);
-    const base = { court_id: cell.court.id, hour: cell.hour, first_name: first.trim(), last_name: last.trim(), whatsapp: phone.replace(/\D/g, "") };
+    const base = { court_id: cell.court.id, hour: cell.hour, first_name: first.trim(), last_name: last.trim(), whatsapp: normalizePhone(phone) };
     try {
       if (fixed) {
         await store.createRecurring({ ...base, start_date: cell.date });

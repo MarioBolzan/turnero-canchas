@@ -266,7 +266,7 @@ begin
   end if;
 
   insert into public.complex (name, address, whatsapp, open_hour, close_hour, deposit_hint)
-  values ('Complejo El Predio', 'Av. del Deporte 1234, Ciudad', '5491112345678', 9, 24,
+  values ('Complejo El Predio', 'Av. del Deporte 1234, Ciudad', '5493516464804', 9, 24,
           'Para confirmar tu turno podés señar el 30% por transferencia.');
 
   insert into public.admins (email) values ('admin@elpredio.com') on conflict do nothing;

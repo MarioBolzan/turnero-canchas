@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { getStore } from "@/lib/data";
 import { validateContact } from "@/lib/engine";
 import { formatLongDate, formatMoney, slotLabel } from "@/lib/dates";
-import { waLink } from "@/lib/whatsapp";
+import { normalizePhone, waLink } from "@/lib/whatsapp";
 import { FOOTBALL_LABEL, type Booking, type ComplexSettings, type Court } from "@/lib/types";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ export function BookingDialog({
         hour: selection.hour,
         first_name: first,
         last_name: last,
-        whatsapp: phone.replace(/\D/g, ""),
+        whatsapp: normalizePhone(phone),
       });
       setDone(b);
       onBooked();

@@ -11,7 +11,7 @@ export interface DemoDB {
   exceptions: RecurringException[];
 }
 
-export const DEMO_VERSION = 1;
+export const DEMO_VERSION = 2;
 
 /** Datos de ejemplo generados relativos a hoy, para que la demo siempre luzca "viva". */
 export function buildSeed(): DemoDB {
@@ -22,7 +22,7 @@ export function buildSeed(): DemoDB {
     id: "complex-1",
     name: "Complejo El Predio",
     address: "Av. del Deporte 1234, Ciudad",
-    whatsapp: "5491112345678",
+    whatsapp: "5493516464804",
     open_hour: 9,
     close_hour: 24,
     deposit_hint: "Para confirmar tu turno podés señar el 30% por transferencia.",

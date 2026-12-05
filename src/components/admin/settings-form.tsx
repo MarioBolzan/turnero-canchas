@@ -4,6 +4,7 @@ import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { getStore } from "@/lib/data";
 import { hourLabel } from "@/lib/dates";
+import { normalizePhone } from "@/lib/whatsapp";
 import type { ComplexSettings } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +19,7 @@ export function SettingsForm({ settings, onSaved }: { settings: ComplexSettings;
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (form.close_hour <= form.open_hour) return toast.error("El cierre debe ser posterior a la apertura");
-    const next = { ...form, whatsapp: form.whatsapp.replace(/\D/g, "") };
+    const next = { ...form, whatsapp: normalizePhone(form.whatsapp) };
     setSaving(true);
     try {
       await getStore().updateSettings(next);
